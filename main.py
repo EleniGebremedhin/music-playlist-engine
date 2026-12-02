@@ -40,4 +40,15 @@ print("First song:", playList.head.song.title)
 print("Last song:", playList.tail.song.title)
 print("Current song:", playList.current.song.title)
 
+print("\nTesting  song insertion:")
 
+song4 = Song(106, "Jember", "Tedros Kasahun", "Ethiorica", 300)
+
+playList.insert_song(1, song4)
+
+current_node = playList.head
+
+while current_node is not None:
+    print(current_node.song.title)
+    current_node = current_node.next
+    
