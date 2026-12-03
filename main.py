@@ -51,4 +51,15 @@ current_node = playList.head
 while current_node is not None:
     print(current_node.song.title)
     current_node = current_node.next
-    
+
+print("\nTesting  song removal:")
+
+playList.remove_song(106)
+
+print("Playlist size:", playList.size)
+
+current_node = playList.head
+
+while current_node is not None:
+    print(current_node.song.title)
+    current_node = current_node.next
