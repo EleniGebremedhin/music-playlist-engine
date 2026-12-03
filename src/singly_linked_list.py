@@ -127,6 +127,48 @@ class SinglyLinkedPlaylist:
     
             return matches
     
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
+    def next_song(self):
+        if self.current is None:
+            print("The playlist is empty.")
+            return None
+        if self.current.next is None:
+            print("This is the end of the playlist.")
+            return self.current.song
+        self.current = self.current.next
+        return self.current.song
+    def display_playlist(self):
+        if self.head is None:
+            print("The playlist is empty.")
+            return
+        current_node = self.head
+        while current_node is not None:
+            print(current_node.song.title)
+            current_node = current_node.next
+
+    def total_duration(self):
+        total = 0
+        current_node = self.head
+        while current_node is not None:
+            total += current_node.song.duration
+            current_node = current_node.next
+        return total
+
+    def reverse_playlist(self):
+        previous_node = None
+        current_node = self.head
+        self.tail = self.head
+        while current_node is not None:
+            next_node = current_node.next
+            current_node.next = previous_node
+            previous_node = current_node
+            current_node = next_node
+        self.head = previous_node
+    
 
 
   

@@ -70,3 +70,79 @@ results = playList.search_song("Dastal")
 
 for song in results:
     print(song.title, "-", song.artist)
+
+print("\nTesting   current song:")
+
+current = playList.current_song()
+
+if current is not None:
+    print("Currrent song:", current.title)
+else:
+    print("No song selected.")
+
+print("\nTesting next song:")
+next_song = playList.next_song()
+if next_song is not None:
+    print("Current song:", next_song.title)
+
+print("\nTesting display playlist:")
+playList.display_playlist()
+
+print("\nTesting  total duration:")
+print("Total duration:", playList.total_duration(), "seconds")
+
+print("\nTesting  reverse playlist:")
+playList.reverse_playlist()
+playList.display_playlist()
+
+current = playList.current_song()
+if current is not None:
+    print("Current song after reversing:", current.title)
+
+print("\nTesting  empty playlist:")
+empty_playlist = SinglyLinkedPlaylist()
+
+print("Current song:", empty_playlist.current_song())
+print("Total duration:", empty_playlist.total_duration())
+
+empty_playlist.display_playlist()
+empty_playlist.next_song()
+empty_playlist.remove_song(101)
+
+print("\nTesting single-song playlist:")
+single_playlist = SinglyLinkedPlaylist()
+single_song = Song(201, "Slefikir", "Tedros Kasahun", "Tikur-sew", 200)
+single_playlist.add_song(single_song)
+
+print("Current song:", single_playlist.current_song().title)
+print("Total duration:", single_playlist.total_duration(), "seconds")
+
+single_playlist.next_song()
+single_playlist.display_playlist()
+
+print("\nTesting duplicate song ID:")
+duplicate_song = Song(201, "Deju", "Tamrat", "Anleyayim", 180)
+
+try:
+    single_playlist.add_song(duplicate_song)
+except ValueError as error:
+    print("Error:", error)
+
+print("\nTesting invalid insertion position:")
+try:
+    single_playlist.insert_song(-1, Song(202, "Kanchiaybeltm", "Tamrat", "Anleyayim", 200))
+except IndexError as error:
+    print("Error:", error)
+
+print("\nTesting position greater than playlist size:")
+try:
+    single_playlist.insert_song(5, Song(203, "Yefikir", "Tamrat", "Anleyayim", 220))
+except IndexError as error:
+    print("Error:", error)
+
+print("\nTesting duplicate Id with insert:")
+try:
+    single_playlist.insert_song(1, Song(201, "Kezasefer", "Tamrat", "Kezasefer", 250))
+except ValueError as error:
+    print("Error:", error)
+
