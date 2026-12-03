@@ -1,5 +1,7 @@
 from src.song import Song
 from src.singly_linked_list import SinglyLinkedPlaylist
+from src.doubly_linked_list import DoublyLinkedPlaylist
+
 
 song1 = Song(101, "Merkeb", "Tedros Kasuhun", "Ethiorica", 263)
 
@@ -145,4 +147,14 @@ try:
     single_playlist.insert_song(1, Song(201, "Kezasefer", "Tamrat", "Kezasefer", 250))
 except ValueError as error:
     print("Error:", error)
+
+print("\nTesting  Doubly Linked PlayList:")
+doubly_playlist = DoublyLinkedPlaylist()
+doubly_playlist.add_song(song1)
+doubly_playlist.add_song(song2)
+doubly_playlist.add_song(song3)
+
+print("Playlist size:", doubly_playlist.size)
+print("First song:", doubly_playlist.head.song.title)
+print("Last song:", doubly_playlist.tail.song.title)
 
