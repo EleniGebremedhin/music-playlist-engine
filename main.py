@@ -63,3 +63,10 @@ current_node = playList.head
 while current_node is not None:
     print(current_node.song.title)
     current_node = current_node.next
+
+print("\nTesting  song search:")
+
+results = playList.search_song("Dastal")
+
+for song in results:
+    print(song.title, "-", song.artist)
