@@ -158,3 +158,25 @@ print("Playlist size:", doubly_playlist.size)
 print("First song:", doubly_playlist.head.song.title)
 print("Last song:", doubly_playlist.tail.song.title)
 
+print("\nTesting  Doubly Linked insertion:")
+
+song4 = Song(107, "Jember", "Tedros Kasahun", "Ethiorica", 300)
+doubly_playlist.insert_song(1, song4)
+
+print("Playlist size:", doubly_playlist.size)
+print("Song at position 1:", doubly_playlist.head.next.song.title)
+
+print("\nTesting  insertion at beginning and end:")
+
+song5 = Song(108, "Shegye", "Rophnan", "Zetegn", 250)
+song6 = Song(109, "Nor", "Rophnan", "Zetegn", 320)
+
+doubly_playlist.insert_song(0, song5)
+doubly_playlist.insert_song(doubly_playlist.size, song6)
+
+print("First song:", doubly_playlist.head.song.title)
+print("Last song:", doubly_playlist.tail.song.title)
+
+
+
+
