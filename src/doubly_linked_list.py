@@ -153,3 +153,15 @@ class DoublyLinkedPlaylist:
         self.current = self.current.previous
 
         return self.current.song
+
+    def display_playlist(self):
+        if self.head is None:
+            print("The playlist is empty.")
+            return
+
+        current_node = self.head
+
+        while current_node is not None:
+            print(current_node.song.title)
+            current_node = current_node.next
+            

@@ -243,4 +243,8 @@ print("First song:", doubly_playlist.current_song().title)
 doubly_playlist.previous_song()
 print("After previous:", doubly_playlist.current_song().title)
 
+print("\nTesting doubley linked playlist display:")
+
+doubly_playlist.display_playlist()
+
 
