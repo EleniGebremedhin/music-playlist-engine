@@ -187,6 +187,28 @@ class CirculaLinkedPlaylist:
                 break
 
         return total
+
+    def reverse_playlist(self):
+        if self.head is None or self.head == self.tail:
+            return
+       
+        previous_node = self.tail
+        current_node = self.head
+
+        while True:
+            next_node = current_node.next
+            current_node.next = previous_node
+            previous_node = current_node
+            current_node = next_node
+
+            if current_node ==self.head:
+                break
+
+        old_head = self.head
+        self.head = self.tail
+        self.tail = old_head
+
+        self.tail.next = self.head
         
 
         

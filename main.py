@@ -375,4 +375,13 @@ print("\nTesting circular playlist duration:")
 
 print("Total duration:", circular_playlist.total_duration(), "seconds")
 
+print("\nTesting circular playlist reversal:")
+
+print("Current song before reversinr:", circular_playlist.current_song().title)
+
+circular_playlist.reverse_playlist()
+circular_playlist.display_playlist()
+
+print("Current song after reversing:", circular_playlist.current_song().title)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
 
