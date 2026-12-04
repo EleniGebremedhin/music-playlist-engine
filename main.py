@@ -260,4 +260,17 @@ doubly_playlist.display_playlist()
 
 print("Curent sng after reversing:", doubly_playlist.current_song().title)
 
+print("\nTesting duplicate song ID in doubly linked playlist:")
+
+try:
+    doubly_playlist.add_song(song3)
+except  ValueError as error:
+    print("Error:", error)
+
+print("\nTesting invalid position in doubly linked playlist:")
+
+try:
+    doubly_playlist.insert_song(-1, song4)
+except IndexError as error:
+    print("Error:", error)
 
