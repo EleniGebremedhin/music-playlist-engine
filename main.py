@@ -385,3 +385,30 @@ circular_playlist.display_playlist()
 print("Current song after reversing:", circular_playlist.current_song().title)
 print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
 
+print("\nTesting duplicate song ID in circular playlist:")
+
+try:
+    circular_playlist.add_song(song5)
+except ValueError as error:
+    print(error)
+
+print("Print size:", circular_playlist.size)
+
+print("\nTesting invalid position in circular position:")
+
+try:
+    circular_playlist.insert_song(-1, song1)
+except IndexError as error:
+    print(error)
+
+print("Playlist size:", circular_playlist.size)
+
+print("\nTesting empty circular playlist:")
+
+empty_playlist = CirculaLinkedPlaylist()
+
+print("Current song:", empty_playlist.current_song())
+print("Total duration:", empty_playlist.total_duration())
+empty_playlist.next_song()
+empty_playlist.display_playlist()
+empty_playlist.remove_song(100)
