@@ -139,6 +139,12 @@ class CirculaLinkedPlaylist:
                 break
 
         return matches
+
+    def current_song(self):
+        if self.current is None:
+            return None
+
+        return self.current.song
         
 
         

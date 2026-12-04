@@ -352,3 +352,7 @@ search_results = circular_playlist.search_song("Shegye")
 
 for song in search_results:
     print(song.title, "-", song.artist)
+
+print("\nTesting circular playlist current song:")
+
+print("Current song:", circular_playlist.current_song().title)
