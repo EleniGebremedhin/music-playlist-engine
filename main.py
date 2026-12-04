@@ -370,3 +370,9 @@ print("After next:", next_result.title)
 print("\nTesting circular playlist display:")
 
 circular_playlist.display_playlist()
+
+print("\nTesting circular playlist duration:")
+
+print("Total duration:", circular_playlist.total_duration(), "seconds")
+
+

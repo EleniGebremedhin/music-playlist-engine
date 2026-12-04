@@ -169,6 +169,24 @@ class CirculaLinkedPlaylist:
 
             if current_node == self.head:
                 break
+
+    def total_duration(self):
+        total = 0
+
+        if self.head is None:
+            return total
+
+        current_node = self.head
+
+        while True:
+            total += current_node.song.duration
+
+            current_node = current_node.next
+
+            if current_node == self.head:
+                break
+
+        return total
         
 
         
