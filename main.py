@@ -1,6 +1,7 @@
 from src.song import Song
 from src.singly_linked_list import SinglyLinkedPlaylist
 from src.doubly_linked_list import DoublyLinkedPlaylist
+from src.circular_linked_list import CirculaLinkedPlaylist
 
 
 song1 = Song(101, "Merkeb", "Tedros Kasuhun", "Ethiorica", 263)
@@ -273,4 +274,17 @@ try:
     doubly_playlist.insert_song(-1, song4)
 except IndexError as error:
     print("Error:", error)
+
+print("\nTesting  circular linked playlist:")
+
+circular_playlist = CirculaLinkedPlaylist()
+
+circular_playlist.add_song(song1)
+circular_playlist.add_song(song2)
+circular_playlist.add_song(song3)
+
+print("Playlist size:", circular_playlist.size)
+print("First song:", circular_playlist.head.song.title)
+print("Last song:", circular_playlist.tail.song.title)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
 
