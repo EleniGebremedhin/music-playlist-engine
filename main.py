@@ -208,4 +208,11 @@ doubly_playlist.remove_song(current_song.song_id)
 
 print("Current song after removal", doubly_playlist.current_song().title)
 
+print("\nTesting doubly linked search:")
+
+results = doubly_playlist.search_song("Dastal")
+
+for song in results:
+    print(song.title)
+
 

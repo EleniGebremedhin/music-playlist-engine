@@ -116,3 +116,15 @@ class DoublyLinkedPlaylist:
             return None
         return self.current.song
 
+    def search_song(self, title):
+        matches  = []
+        current_node = self.head
+
+        while current_node is not None:
+            if current_node.song.title.lower() == title.lower():
+                matches.append(current_node.song)
+
+            current_node = current_node.next
+
+        return matches
+
