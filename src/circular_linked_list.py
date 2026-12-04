@@ -120,6 +120,25 @@ class CirculaLinkedPlaylist:
                 self.current = next_node
 
         self.size -= 1
+
+    def search_song(self,title):
+        matches = []
+
+        if self.head is None:
+            return matches
+
+        current_node = self.head
+
+        while True:
+            if current_node.song.title.lower() == title.lower():
+                matches.append(current_node.song)
+
+            current_node = current_node.next
+
+            if current_node == self.head:
+                break
+
+        return matches
         
 
         

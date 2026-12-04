@@ -345,3 +345,10 @@ print("Playlist size:", single_circular_playlist.size)
 print("Head:", single_circular_playlist.head)
 print("Tail:", single_circular_playlist.tail)
 print("Current:", single_circular_playlist.current)
+
+print("\nTesting circular playlist test:")
+
+search_results = circular_playlist.search_song("Shegye")
+
+for song in search_results:
+    print(song.title, "-", song.artist)
