@@ -1,0 +1,135 @@
+from src.song import Song
+from src.singly_linked_list import SinglyLinkedPlaylist
+from src.doubly_linked_list import DoublyLinkedPlaylist
+from src.circular_linked_list import CirculaLinkedPlaylist
+
+song1 = Song(101, "Merkeb", "Tedros Kasahun", "Ethiorica", 263)
+song2 = Song(102, "Dastal", "Tedros Kasahun", "Ethiorica", 270)
+song3 = Song(103, "Zetsedal", "Tedros Kasahun", "Ethiorica", 320)
+
+def test_singly_add_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.tail.next is None
+
+def test_singly_insert_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song3)
+    playlist.insert_song(1, song2)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Zetsedal"
+
+def test_singly_remove_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(102)
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.head.next.song.title == "Zetsedal"
+    assert playlist.tail.song.title == "Zetsedal"
+
+def test_singly_search_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    result = playlist.search_song("dastal")
+
+    assert len(result) == 1
+    assert result[0].title == "Dastal"
+
+def test_singly_navigation():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.current_song().title == "Merkeb"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Dastal"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Zetsedal"
+
+def test_singly_navigation_boundary():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.next_song()
+    playlist.next_song()
+
+    playlist.next_song()
+
+    assert playlist.current_song().title == "Zetsedal"
+
+def test_singly_total_duration():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.total_duration() == 853
+
+def test_singly_reverse_playlist():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.reverse_playlist()
+
+    assert playlist.current_song().title == "Merkeb"
+    assert playlist.head.song.title == "Zetsedal"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Merkeb"
+    assert playlist.tail.next is None
+
+test_singly_add_song()
+print("Singly linked add song test passed!")
+
+test_singly_insert_song()
+print("Singly linked insert song test passed!")
+
+test_singly_remove_song()
+print("Singly linked remove song test passed!")
+
+test_singly_search_song()
+print("Singly linked search song test passed!")
+
+test_singly_navigation()
+print("Singly linked navigation test passed!")
+
+test_singly_navigation_boundary()
+print("Singly linked navigation boundary test passed!")
+
+test_singly_total_duration()
+print("Singly linked total duration test passed!")
+
+test_singly_reverse_playlist()
+print("Singly linked reverse playlist test passed!")
