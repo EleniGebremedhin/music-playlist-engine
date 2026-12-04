@@ -339,6 +339,80 @@ def test_circular_reverse_playlist():
     assert playlist.tail.next == playlist.head
     assert playlist.current_song().title == "Merkeb"
 
+def test_circular_remove_current_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(101)
+
+    assert playlist.size == 2
+    assert playlist.current_song().title == "Dastal"
+    assert playlist.head.song.title == "Dastal"
+    assert playlist.tail.next == playlist.head
+
+def test_circular_remove_only_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current is None
+
+def test_circular_duplicate_song_id():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.add_song(Song(101, "Enchewet", "Tamrat Desta", "Deju", 200))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate song ID was accepted.")
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Dastal"
+
+def test_circular_invalid_position():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.insert_song(-1, song3)
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("Invalid position was accepted.")
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Dastal"
+
+def test_circular_empty_playlist():
+    playlist = CirculaLinkedPlaylist()
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current_song() is None
+    assert playlist.total_duration() == 0
+
+    playlist.next_song()
+    playlist.display_playlist()
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+
 test_singly_add_song()
 print("Singly linked add song test passed!")
 
@@ -410,3 +484,18 @@ print("Circular linked total duration test passed!")
 
 test_circular_reverse_playlist()
 print("Circular linked reverse playlist test passed!")
+
+test_circular_remove_current_song()
+print("Circular linked remove current song test passed!")
+
+test_circular_remove_only_song()
+print("Circular linked remove only song test passed!")
+
+test_circular_duplicate_song_id()
+print("Circular linked duplicate song ID test passed!")
+
+test_circular_invalid_position()
+print("Circular linked invalid position test passed!")
+
+test_circular_empty_playlist()
+print("Circular linked empty playlist test passed!")
