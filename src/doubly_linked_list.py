@@ -164,4 +164,14 @@ class DoublyLinkedPlaylist:
         while current_node is not None:
             print(current_node.song.title)
             current_node = current_node.next
-            
+
+    def total_duration(self):
+        total = 0
+        current_node = self.head
+
+        while current_node is not None:
+            total += current_node.song.duration
+            current_node = current_node.next
+
+        return total
+    
