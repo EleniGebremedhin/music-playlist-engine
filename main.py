@@ -366,3 +366,7 @@ print("Current song:", circular_playlist.current_song().title)
 next_result = circular_playlist.next_song()
 
 print("After next:", next_result.title)
+
+print("\nTesting circular playlist display:")
+
+circular_playlist.display_playlist()

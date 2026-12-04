@@ -154,6 +154,21 @@ class CirculaLinkedPlaylist:
         self.current = self.current.next
 
         return self.current_song()
+
+    def display_playlist(self):
+        if self.head is None:
+            print("The playlist is empty.")
+            return
+
+        current_node = self.head
+
+        while True:
+            print(current_node.song.title)
+
+            current_node = current_node.next
+
+            if current_node == self.head:
+                break
         
 
         
