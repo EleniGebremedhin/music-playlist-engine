@@ -110,6 +110,121 @@ def test_singly_reverse_playlist():
     assert playlist.tail.song.title == "Merkeb"
     assert playlist.tail.next is None
 
+def test_doubly_add_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.head.previous is None
+    assert playlist.tail.next is None
+    assert playlist.head.next.previous == playlist.head
+
+def test_doubly_insert_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song3)
+    playlist.insert_song(1, song2)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.head.next.previous == playlist.head
+    assert playlist.tail.previous.song.title == "Dastal"
+
+def test_doubly_remove_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(102)
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.head.next.previous == playlist.head
+    assert playlist.tail.previous.song.title == "Merkeb"
+
+def test_doubly_search_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    result = playlist.search_song("dastal")
+
+    assert len(result) == 1
+    assert result[0].title == "Dastal"
+
+def test_doubly_navigation():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.current_song().title == "Merkeb"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Dastal"
+
+    playlist.previous_song()
+    assert playlist.current_song().title == "Merkeb"
+
+def test_doubly_navigation_boundary():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.previous_song()
+    assert playlist.current_song().title == "Merkeb"
+
+    playlist.next_song()
+    playlist.next_song()
+
+    assert playlist.current_song().title == "Zetsedal"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Zetsedal"
+
+def test_doubly_total_duration():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.total_duration() == 853
+
+def test_doubly_reverse_playlist():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.reverse_playlist()
+
+    assert playlist.current_song().title == "Merkeb"
+    assert playlist.head.song.title == "Zetsedal"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Merkeb"
+    assert playlist.head.previous is None
+    assert playlist.tail.next is None
+    assert playlist.head.next.previous == playlist.head
+    assert playlist.tail.previous.song.title == "Dastal"
+
 test_singly_add_song()
 print("Singly linked add song test passed!")
 
@@ -133,3 +248,27 @@ print("Singly linked total duration test passed!")
 
 test_singly_reverse_playlist()
 print("Singly linked reverse playlist test passed!")
+
+test_doubly_add_song()
+print("Doubly linked add song test passed!")
+
+test_doubly_insert_song()
+print("Doubly linked insert song test passed!")
+
+test_doubly_remove_song()
+print("Doubly linked remove song test passed!")
+
+test_doubly_search_song()
+print("Doubly linked search song test passed!")
+
+test_doubly_navigation()
+print("Doubly linked navigation test passed!")
+
+test_doubly_navigation_boundary()
+print("Doubly linked navigation boundary test passed!")
+
+test_doubly_total_duration()
+print("Doubly linked total duration test passed!")
+
+test_doubly_reverse_playlist()
+print("Doubly linked reverse playlist test passed!")
