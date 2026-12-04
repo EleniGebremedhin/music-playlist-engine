@@ -128,3 +128,28 @@ class DoublyLinkedPlaylist:
 
         return matches
 
+    def next_song(self):
+        if self.current is None:
+            print("The playlist is empty.")
+            return None
+
+        if self.current.next is None:
+            print("You are at the end of the playlist.")
+            return self.current.song
+
+        self.current = self.current.next
+
+        return self.current.song
+
+    def previous_song(self):
+        if self.current is None:
+            print("The playlist is empty.")
+            return None
+
+        if self.current.previous is None:
+            print("You are at the Beginning of the playlist.")
+            return self.current.song
+
+        self.current = self.current.previous
+
+        return self.current.song

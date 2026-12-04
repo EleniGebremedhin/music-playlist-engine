@@ -206,7 +206,7 @@ print("Current song before removal:", current_song.title)
 
 doubly_playlist.remove_song(current_song.song_id)
 
-print("Current song after removal", doubly_playlist.current_song().title)
+print("Current song after removal:", doubly_playlist.current_song().title)
 
 print("\nTesting doubly linked search:")
 
@@ -214,5 +214,33 @@ results = doubly_playlist.search_song("Dastal")
 
 for song in results:
     print(song.title)
+
+print("\nTesting doubly linked next song:")
+
+next_song = doubly_playlist.next_song()
+
+if next_song is not None:
+    print("Current song:", next_song.title)
+
+print("\nTesting doubly linked previous song:")
+
+previous_song = doubly_playlist.previous_song()
+
+if previous_song is not None:
+    print("Current song:", previous_song.title)
+
+print("\nTesting navigation boundaries:")
+
+doubly_playlist.current = doubly_playlist.tail
+
+print("Last song:", doubly_playlist.current_song().title)
+doubly_playlist.next_song()
+print("After next:", doubly_playlist.current_song().title)
+
+doubly_playlist.current = doubly_playlist.head
+
+print("First song:", doubly_playlist.current_song().title)
+doubly_playlist.previous_song()
+print("After previous:", doubly_playlist.current_song().title)
 
 
