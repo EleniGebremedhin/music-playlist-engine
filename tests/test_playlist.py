@@ -2,6 +2,8 @@ from src.song import Song
 from src.singly_linked_list import SinglyLinkedPlaylist
 from src.doubly_linked_list import DoublyLinkedPlaylist
 from src.circular_linked_list import CirculaLinkedPlaylist
+from contextlib import redirect_stdout
+from io import StringIO
 
 song1 = Song(101, "Merkeb", "Tedros Kasahun", "Ethiorica", 263)
 song2 = Song(102, "Dastal", "Tedros Kasahun", "Ethiorica", 270)
@@ -225,6 +227,118 @@ def test_doubly_reverse_playlist():
     assert playlist.head.next.previous == playlist.head
     assert playlist.tail.previous.song.title == "Dastal"
 
+def test_circular_add_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.tail.next == playlist.head
+
+def test_circular_insert_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song3)
+    playlist.insert_song(1, song2)
+
+    assert playlist.size == 3
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.tail.next == playlist.head
+
+def test_circular_remove_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(102)
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.tail.next == playlist.head
+    assert playlist.head.next == playlist.tail
+
+def test_circular_search_song():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    result = playlist.search_song("dastal")
+
+    assert len(result) == 1
+    assert result[0].title == "Dastal"
+
+def test_circular_navigation():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.current_song().title == "Merkeb"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Dastal"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Zetsedal"
+
+    playlist.next_song()
+    assert playlist.current_song().title == "Merkeb"
+
+def test_circular_display_once():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    output = StringIO()
+
+    with redirect_stdout(output):
+        playlist.display_playlist()
+
+    result = output.getvalue()
+
+    assert result.count("Merkeb") == 1
+    assert result.count("Dastal") == 1
+    assert result.count("Zetsedal") == 1
+
+def test_circular_total_duration():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    assert playlist.total_duration() == 853
+
+def test_circular_reverse_playlist():
+    playlist = CirculaLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.reverse_playlist()
+
+    assert playlist.head.song.title == "Zetsedal"
+    assert playlist.head.next.song.title == "Dastal"
+    assert playlist.tail.song.title == "Merkeb"
+    assert playlist.tail.next == playlist.head
+    assert playlist.current_song().title == "Merkeb"
+
 test_singly_add_song()
 print("Singly linked add song test passed!")
 
@@ -272,3 +386,27 @@ print("Doubly linked total duration test passed!")
 
 test_doubly_reverse_playlist()
 print("Doubly linked reverse playlist test passed!")
+
+test_circular_add_song()
+print("Circular linked add song test passed!")
+
+test_circular_insert_song()
+print("Circular linked insert song test passed!")
+
+test_circular_remove_song()
+print("Circular linked remove song test passed!")
+
+test_circular_search_song()
+print("Circular linked search song test passed!")
+
+test_circular_navigation()
+print("Circular linked navigation test passed!")
+
+test_circular_display_once()
+print("Circular linked display test passed!")
+
+test_circular_total_duration()
+print("Circular linked total duration test passed!")
+
+test_circular_reverse_playlist()
+print("Circular linked reverse playlist test passed!")
