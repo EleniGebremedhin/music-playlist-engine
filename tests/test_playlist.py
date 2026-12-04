@@ -413,6 +413,153 @@ def test_circular_empty_playlist():
 
     assert playlist.size == 0
 
+def test_singly_remove_current_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(101)
+
+    assert playlist.size == 2
+    assert playlist.current_song().title == "Dastal"
+    assert playlist.head.song.title == "Dastal"
+    assert playlist.tail.song.title == "Zetsedal"
+
+def test_singly_remove_only_song():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current is None
+
+def test_singly_duplicate_song_id():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.add_song(Song(101, "New Title", "Artist", "Album", 200))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate song ID was accepted.")
+
+    assert playlist.size == 2
+
+def test_singly_invalid_position():
+    playlist = SinglyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.insert_song(-1, song3)
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("Invalid position was accepted.")
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Dastal"
+
+def test_singly_empty_playlist():
+    playlist = SinglyLinkedPlaylist()
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current_song() is None
+    assert playlist.total_duration() == 0
+
+    playlist.next_song()
+    playlist.display_playlist()
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+
+def test_doubly_remove_current_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+    playlist.add_song(song3)
+
+    playlist.remove_song(101)
+
+    assert playlist.size == 2
+    assert playlist.current_song().title == "Dastal"
+    assert playlist.head.song.title == "Dastal"
+    assert playlist.tail.song.title == "Zetsedal"
+    assert playlist.head.previous is None
+    assert playlist.tail.next is None
+
+def test_doubly_remove_only_song():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current is None
+
+def test_doubly_duplicate_song_id():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.add_song(Song(101, "New Title", "Artist", "Album", 200))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate song ID was accepted.")
+
+    assert playlist.size == 2
+
+def test_doubly_invalid_position():
+    playlist = DoublyLinkedPlaylist()
+
+    playlist.add_song(song1)
+    playlist.add_song(song2)
+
+    try:
+        playlist.insert_song(-1, song3)
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("Invalid position was accepted.")
+
+    assert playlist.size == 2
+    assert playlist.head.song.title == "Merkeb"
+    assert playlist.tail.song.title == "Dastal"
+
+def test_doubly_empty_playlist():
+    playlist = DoublyLinkedPlaylist()
+
+    assert playlist.size == 0
+    assert playlist.head is None
+    assert playlist.tail is None
+    assert playlist.current_song() is None
+    assert playlist.total_duration() == 0
+
+    playlist.next_song()
+    playlist.previous_song()
+    playlist.display_playlist()
+    playlist.remove_song(101)
+
+    assert playlist.size == 0
+
 test_singly_add_song()
 print("Singly linked add song test passed!")
 
@@ -499,3 +646,33 @@ print("Circular linked invalid position test passed!")
 
 test_circular_empty_playlist()
 print("Circular linked empty playlist test passed!")
+
+test_singly_remove_current_song()
+print("Singly linked remove current song test passed!")
+
+test_singly_remove_only_song()
+print("Singly linked remove only song test passed!")
+
+test_singly_duplicate_song_id()
+print("Singly linked duplicate song ID test passed!")
+
+test_singly_invalid_position()
+print("Singly linked invalid position test passed!")
+
+test_singly_empty_playlist()
+print("Singly linked empty playlist test passed!")
+
+test_doubly_remove_current_song()
+print("Doubly linked remove current song test passed!")
+
+test_doubly_remove_only_song()
+print("Doubly linked remove only song test passed!")
+
+test_doubly_duplicate_song_id()
+print("Doubly linked duplicate song ID test passed!")
+
+test_doubly_invalid_position()
+print("Doubly linked invalid position test passed!")
+
+test_doubly_empty_playlist()
+print("Doubly linked empty playlist test passed!")
