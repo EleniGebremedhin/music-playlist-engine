@@ -177,6 +177,35 @@ doubly_playlist.insert_song(doubly_playlist.size, song6)
 print("First song:", doubly_playlist.head.song.title)
 print("Last song:", doubly_playlist.tail.song.title)
 
+print("\nTesting  daubly linked removal:")
 
+doubly_playlist.remove_song(107)
+
+print("Playlist size:", doubly_playlist.size)
+print("First song:", doubly_playlist.head.song.title)
+print("Second song:", doubly_playlist.head.next.song.title)
+
+print("\nTesting  removal of first song:")
+
+doubly_playlist.remove_song(doubly_playlist.head.song.song_id)
+
+print("New first song:", doubly_playlist.head.song.title)
+print("Playlist size :", doubly_playlist.size)
+
+print("\nTesting removal of last song:")
+
+doubly_playlist.remove_song(doubly_playlist.tail.song.song_id)
+
+print("New last song:", doubly_playlist.tail.song.title)
+print("Playlist size:", doubly_playlist.size)
+
+print("\nTesting removal of current song:")
+
+current_song = doubly_playlist.current_song()
+print("Current song before removal:", current_song.title)
+
+doubly_playlist.remove_song(current_song.song_id)
+
+print("Current song after removal", doubly_playlist.current_song().title)
 
 

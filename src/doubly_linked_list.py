@@ -71,3 +71,48 @@ class DoublyLinkedPlaylist:
             previous_node.next = new_node
             current_node.previous = new_node
         self.size += 1
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            print("The playlist is empty.")
+            return
+
+        current_node = self.head
+
+        while current_node is not None:
+            if current_node.song.song_id == song_id:
+                break
+            current_node = current_node.next
+        if current_node is None:
+            print("song not found")
+            return
+        next_node = current_node.next
+        previous_node = current_node.previous
+
+        if previous_node is None:
+            self.head =  next_node
+        else:
+            previous_node.next = next_node
+
+        if next_node is None:
+            self.tail = previous_node
+        else:
+            next_node.previous = previous_node
+
+        if current_node == self.current:
+            if next_node is not None:
+                self.current = next_node
+            else:
+                self.current = previous_node
+
+        if self.head is None:
+            self.tail = None
+            self.current = None
+
+        self.size -= 1
+
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
+
