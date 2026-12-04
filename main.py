@@ -356,3 +356,13 @@ for song in search_results:
 print("\nTesting circular playlist current song:")
 
 print("Current song:", circular_playlist.current_song().title)
+
+print("\nTesting circular playlist next song:")
+
+circular_playlist.current = circular_playlist.tail
+
+print("Current song:", circular_playlist.current_song().title)
+
+next_result = circular_playlist.next_song()
+
+print("After next:", next_result.title)

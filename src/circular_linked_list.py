@@ -145,6 +145,15 @@ class CirculaLinkedPlaylist:
             return None
 
         return self.current.song
+
+    def next_song(self):
+        if self.current is None:
+            print("The playlist is empty.")
+            return None
+
+        self.current = self.current.next
+
+        return self.current_song()
         
 
         
