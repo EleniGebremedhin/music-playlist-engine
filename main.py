@@ -251,5 +251,13 @@ print("\nTesting doubly linked playlist duration:")
 
 print("Total duration:", doubly_playlist.total_duration(), "seconds")
 
+print("\nTesting doubly linked playlist reversal:")
+
+print("Current song before reversing:", doubly_playlist.current_song().title)
+
+doubly_playlist.reverse_playlist()
+doubly_playlist.display_playlist()
+
+print("Curent sng after reversing:", doubly_playlist.current_song().title)
 
 
