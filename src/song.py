@@ -16,3 +16,5 @@ class Song:
         self.artist = artist
         self.album = album
         self.duration = duration
+
+    

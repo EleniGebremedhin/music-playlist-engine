@@ -301,4 +301,47 @@ print("Last song:", circular_playlist.tail.song.title)
 print("Playlist size:", circular_playlist.size)
 print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
 
+print("\nTesting circular playlist removal:")
 
+print("Size before removal:", circular_playlist.size)
+circular_playlist.remove_song(song2.song_id)
+
+print("Playlist size:", circular_playlist.size)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
+
+print("\nTesting removal of first song:")
+
+circular_playlist.remove_song(song4.song_id)
+
+print("First song:", circular_playlist.head.song.title)
+print("Playlist size:", circular_playlist.size)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head) 
+
+print("\nTesting removal of last song:")
+
+circular_playlist.remove_song(song6.song_id)
+
+print("Last song:", circular_playlist.tail.song.title)
+print("Playlist size:", circular_playlist.size)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
+
+print("\nTesting removal of current song:")
+
+print("Current song before removal:", circular_playlist.current.song.title)
+
+circular_playlist.remove_song(circular_playlist.current.song.song_id)
+
+print("Current song after removal:", circular_playlist.current.song.title)
+print("Playlist size:", circular_playlist.size)
+
+print("\nTesting removal from a single-song playlist:")
+
+single_circular_playlist = CirculaLinkedPlaylist()
+single_circular_playlist.add_song(song1)
+
+single_circular_playlist.remove_song(song1.song_id)
+
+print("Playlist size:", single_circular_playlist.size)
+print("Head:", single_circular_playlist.head)
+print("Tail:", single_circular_playlist.tail)
+print("Current:", single_circular_playlist.current)

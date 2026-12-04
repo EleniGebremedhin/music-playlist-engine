@@ -80,5 +80,48 @@ class CirculaLinkedPlaylist:
             current_node.next = new_node
 
         self.size += 1
+
+    def remove_song(self, song_id):
+        if self.head is None:
+            print("The playlist is empty.")
+            return
+
+        current_node = self.head
+        previous_node = self.tail
+
+        while True:
+            if current_node.song.song_id == song_id:
+                break
+
+            previous_node = current_node
+            current_node = current_node.next
+
+            if current_node == self.head:
+                print("Song not found.")
+                return
+
+        next_node = current_node.next
+
+        if self.head == self.tail:
+            self.head = None
+            self.tail = None
+            self.current = None
+        else:
+            previous_node.next = next_node
+
+            if current_node == self.head:
+                self.head = next_node
+            if current_node == self.tail:
+                self.tail = previous_node
+
+            self.tail.next = self.head
+
+            if current_node == self.current:
+                self.current = next_node
+
+        self.size -= 1
         
+
+        
+            
 
