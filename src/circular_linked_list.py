@@ -35,3 +35,50 @@ class CirculaLinkedPlaylist:
             self.tail.next = self.head
 
         self.size += 1
+
+    def insert_song(self, position, song):
+        if not isinstance(position, int) or isinstance(position, bool):
+            raise TypeError("Position must be an integer.")
+
+        if position < 0 or position > self.size:
+            raise IndexError("Invalide playlist position.")
+
+        if self.head is not None:
+            current_node = self.head
+
+            while True:
+                if current_node.song.song_id == song.song_id:
+                    raise ValueError("A song with this ID already exists.")
+
+                current_node = current_node.next
+
+                if current_node == self.head:
+                    break
+
+        new_node = Node(song)
+
+        if position == 0:
+            if self.head is None:
+                 self.head = new_node
+                 self.current = new_node
+                 new_node.next = self.head
+            else:
+                 new_node.next = self.head
+                 self.head = new_node
+                 self.tail.next = self.head
+        elif position == self.size:
+            new_node.next = self.head
+            self.tail.next = new_node
+            self.tail = new_node
+        else:
+            current_node = self.head
+
+            for _ in range(position - 1):
+                current_node = current_node.next
+
+            new_node.next = current_node.next
+            current_node.next = new_node
+
+        self.size += 1
+        
+

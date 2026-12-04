@@ -288,3 +288,17 @@ print("First song:", circular_playlist.head.song.title)
 print("Last song:", circular_playlist.tail.song.title)
 print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
 
+print("\nTesting circular playlist insertion:")
+
+circular_playlist.insert_song(0, song4)
+print("First song:", circular_playlist.head.song.title)
+
+circular_playlist.insert_song(2, song5)
+
+circular_playlist.insert_song(circular_playlist.size, song6)
+print("Last song:", circular_playlist.tail.song.title)
+
+print("Playlist size:", circular_playlist.size)
+print("Last song points to first:", circular_playlist.tail.next == circular_playlist.head)
+
+
