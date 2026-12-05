@@ -3,7 +3,7 @@ class Node:
         self.song = song
         self.next = None
 
-class CirculaLinkedPlaylist:
+class CircularLinkedPlaylist:
     def __init__(self):
         self.head = None
         self.tail = None

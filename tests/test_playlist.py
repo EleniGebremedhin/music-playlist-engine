@@ -1,7 +1,7 @@
 from src.song import Song
 from src.singly_linked_list import SinglyLinkedPlaylist
 from src.doubly_linked_list import DoublyLinkedPlaylist
-from src.circular_linked_list import CirculaLinkedPlaylist
+from src.circular_linked_list import CircularLinkedPlaylist
 from contextlib import redirect_stdout
 from io import StringIO
 
@@ -228,7 +228,7 @@ def test_doubly_reverse_playlist():
     assert playlist.tail.previous.song.title == "Dastal"
 
 def test_circular_add_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -240,7 +240,7 @@ def test_circular_add_song():
     assert playlist.tail.next == playlist.head
 
 def test_circular_insert_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song3)
@@ -253,7 +253,7 @@ def test_circular_insert_song():
     assert playlist.tail.next == playlist.head
 
 def test_circular_remove_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -268,7 +268,7 @@ def test_circular_remove_song():
     assert playlist.head.next == playlist.tail
 
 def test_circular_search_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -280,7 +280,7 @@ def test_circular_search_song():
     assert result[0].title == "Dastal"
 
 def test_circular_navigation():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -298,7 +298,7 @@ def test_circular_navigation():
     assert playlist.current_song().title == "Merkeb"
 
 def test_circular_display_once():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -316,7 +316,7 @@ def test_circular_display_once():
     assert result.count("Zetsedal") == 1
 
 def test_circular_total_duration():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -325,7 +325,7 @@ def test_circular_total_duration():
     assert playlist.total_duration() == 853
 
 def test_circular_reverse_playlist():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -340,7 +340,7 @@ def test_circular_reverse_playlist():
     assert playlist.current_song().title == "Merkeb"
 
 def test_circular_remove_current_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -354,7 +354,7 @@ def test_circular_remove_current_song():
     assert playlist.tail.next == playlist.head
 
 def test_circular_remove_only_song():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.remove_song(101)
@@ -365,7 +365,7 @@ def test_circular_remove_only_song():
     assert playlist.current is None
 
 def test_circular_duplicate_song_id():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -382,7 +382,7 @@ def test_circular_duplicate_song_id():
     assert playlist.tail.song.title == "Dastal"
 
 def test_circular_invalid_position():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     playlist.add_song(song1)
     playlist.add_song(song2)
@@ -399,7 +399,7 @@ def test_circular_invalid_position():
     assert playlist.tail.song.title == "Dastal"
 
 def test_circular_empty_playlist():
-    playlist = CirculaLinkedPlaylist()
+    playlist = CircularLinkedPlaylist()
 
     assert playlist.size == 0
     assert playlist.head is None

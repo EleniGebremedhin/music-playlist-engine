@@ -1,7 +1,7 @@
 from src.song import Song
 from src.singly_linked_list import SinglyLinkedPlaylist
 from src.doubly_linked_list import DoublyLinkedPlaylist
-from src.circular_linked_list import CirculaLinkedPlaylist
+from src.circular_linked_list import CircularLinkedPlaylist
 
 
 song1 = Song(101, "Merkeb", "Tedros Kasuhun", "Ethiorica", 263)
@@ -277,7 +277,7 @@ except IndexError as error:
 
 print("\nTesting  circular linked playlist:")
 
-circular_playlist = CirculaLinkedPlaylist()
+circular_playlist = CircularLinkedPlaylist()
 
 circular_playlist.add_song(song1)
 circular_playlist.add_song(song2)
@@ -336,7 +336,7 @@ print("Playlist size:", circular_playlist.size)
 
 print("\nTesting removal from a single-song playlist:")
 
-single_circular_playlist = CirculaLinkedPlaylist()
+single_circular_playlist = CircularLinkedPlaylist()
 single_circular_playlist.add_song(song1)
 
 single_circular_playlist.remove_song(song1.song_id)
@@ -405,7 +405,7 @@ print("Playlist size:", circular_playlist.size)
 
 print("\nTesting empty circular playlist:")
 
-empty_playlist = CirculaLinkedPlaylist()
+empty_playlist = CircularLinkedPlaylist()
 
 print("Current song:", empty_playlist.current_song())
 print("Total duration:", empty_playlist.total_duration())
